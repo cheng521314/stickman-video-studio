@@ -1,1 +1,72 @@
-{}
+{
+ "music": {
+  "file": "sfx/music.wav",
+  "level_db": -34,
+  "gain": [
+   [
+    0,
+    0
+   ],
+   [
+    1.0,
+    0.9
+   ],
+   [
+    19.22,
+    0.9
+   ],
+   [
+    19.67,
+    0.1
+   ],
+   [
+    22.72,
+    0.1
+   ],
+   [
+    22.99,
+    0.8
+   ],
+   [
+    34.4,
+    0.8
+   ],
+   [
+    36.0,
+    0
+   ]
+  ]
+ },
+ "effects": [
+  {
+   "file": "sfx/laugh1.wav",
+   "at": 3.92,
+   "seconds": 2.4,
+   "peak_db": -14
+  },
+  {
+   "file": "sfx/clink.wav",
+   "at": 19.55,
+   "seconds": 0.55,
+   "peak_db": -8
+  },
+  {
+   "file": "sfx/laugh2.wav",
+   "at": 22.79,
+   "seconds": 2.8,
+   "peak_db": -12
+  },
+  {
+   "file": "sfx/gallop.wav",
+   "at": 28.21,
+   "seconds": 2.0,
+   "peak_db": -17
+  },
+  {
+   "file": "sfx/boom.wav",
+   "at": 34.84,
+   "seconds": 1.1,
+   "peak_db": -15
+  }
+ ]
+}

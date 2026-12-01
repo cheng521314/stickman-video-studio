@@ -3,7 +3,7 @@
 # lantern stands, and a stone floor with a carpet runner.
 room=grp('Court hall')
 SETS={'hall':room}
-SET_LIGHT={'hall':('#5a6f8e',.22)}
+SET_LIGHT={'hall':('#5a6f8e',.30)}
 
 stone=surface('Stone floor', '#2f3540', '#5a6472', grain=(14,.30,12), bump=.10)
 carpet=surface('Deep red carpet', '#5e1f1c', '#8e3a30', grain=(10,12,.40), bump=.06)
@@ -23,6 +23,14 @@ solid(room,'Back wall',(0,1.70,-1.85),(7.2,3.40,.15),wallmat)
 solid(room,'Wall rail',(0,.92,-1.76),(7.2,.07,.06),darkwood)
 solid(room,'Plaque frame',(0,2.42,-1.74),(1.80,.66,.06),brass,bevel=.01)
 solid(room,'Plaque panel',(0,2.42,-1.72),(1.58,.48,.05),darkmouth,bevel=.008)
+# Plaque ornament: inner gold frame, seal plate and red seal dot
+for dy in (-.185,.185):
+    solid(room,'Plaque inner frame',(0,2.42+dy,-1.695),(1.44,.04,.02),brass)
+for dx in (-.70,.70):
+    solid(room,'Plaque inner frame',(dx,2.42,-1.695),(.04,.36,.02),brass)
+solid(room,'Plaque seal',(0,2.42,-1.695),(.17,.17,.02),brass)
+solid(room,'Plaque seal face',(0,2.42,-1.69),(.11,.11,.022),darkmouth)
+ellipsoid(room,'Plaque seal dot',(0,2.42,-1.685),(.032,.032,.012),lacquer)
 
 # Platform steps (top surface y=.36, center z=-.85)
 solid(room,'Platform step 1',(0,.06,-.85),(3.6,.12,2.6),stone,bevel=.01)
@@ -36,6 +44,12 @@ for sx in (-1,1):
     round_prop(room,'Pillar band',(sx*1.9,2.58,-1.55),.165,.165,.07,brass)
     solid(room,'Hanging scroll',(sx*2.95,1.95,-1.72),(.52,1.50,.04),ivory,bevel=.006)
     solid(room,'Scroll bar',(sx*2.95,2.74,-1.72),(.60,.06,.06),darkwood)
+    solid(room,'Banner',(sx*1.42,1.85,-1.66),(.36,1.25,.03),carpet,bevel=.004)
+    solid(room,'Banner bar',(sx*1.42,1.20,-1.66),(.42,.05,.05),brass)
+    # Ink branch painted on the scroll: one diagonal branch, five leaves
+    rod(room,'Scroll branch',(sx*2.95-.13,1.52,-1.695),(sx*2.95+.11,2.32,-1.695),.012,darkmouth)
+    for lx,ly in ((-.08,1.78),(.05,1.95),(-.02,2.12),(.10,2.22),(-.11,2.02)):
+        ellipsoid(room,'Scroll leaf',(sx*2.95+lx,ly,-1.69),(.038,.022,.012),patina)
 
 # Lantern stands
 for sx in (-1,1):
@@ -43,6 +57,12 @@ for sx in (-1,1):
     rod(room,'Lantern arm',(sx*2.35,1.72,.55),(sx*2.16,1.80,.55),.022,darkwood)
     ellipsoid(room,'Lantern shade',(sx*2.14,1.62,.55),(.115,.145,.115),mat_emit('#ffb45e',3.6))
     light(room,'Lantern glow','POINT',(sx*2.14,1.58,.55),26,(1,.62,.30),size=.14)
+
+# Floor cushions and side vases
+for sx in (-1,1):
+    round_prop(room,'Floor cushion',(sx*.95,.035,.62),.24,.26,.07,carpet)
+    round_prop(room,'Vase body',(sx*1.62,.15,-1.30),.13,.17,.30,patina)
+    round_prop(room,'Vase neck',(sx*1.62,.36,-1.30),.07,.10,.12,patina)
 
 # Low table with a scroll, right side
 for dx in (-.36,.36):
@@ -63,27 +83,31 @@ round_prop(jar,'Jar rim',(0,.985,0),.27,.25,.05,brass)
 ellipsoid(jar,'Jar knob',(0,1.05,0),(.07,.05,.07),brass)
 
 import math as _m
-FALL_K=1  # spout index whose ball falls (front-right, toward camera)
+FALL_K=0  # spout index whose ball falls (front, toward camera)
 BALL_START=None
 BALL_REST=None
 for k in range(8):
     a=_m.radians(40+45*k)
     s,c=_m.sin(a),_m.cos(a)
     rod(jar,'Dragon spout',(.20*s,.86,.20*c),(.44*s,.70,.44*c),.035,bronze)
-    ellipsoid(jar,'Dragon head',(.46*s,.71,.46*c),(.055,.045,.07),bronze)
+    ellipsoid(jar,'Dragon head',(.46*s,.71,.46*c),(.07,.05,.09),bronze)
+    ellipsoid(jar,'Dragon jaw',(.475*s,.665,.475*c),(.05,.024,.06),bronze)
+    rod(jar,'Dragon horn',(.44*s,.755,.44*c),(.355*s,.835,.355*c),.009,brass)
     if k==FALL_K:
         BALL_START=(.47*s,.36+.72,-.85+.47*c)
-        BALL_REST=(.62*s,.36+.115,-.85+.62*c)
+        BALL_REST=(.62*s,.36+.135,-.85+.62*c)
     else:
         ellipsoid(jar,'Bronze ball',(.47*s,.72,.47*c),(.048,.048,.048),brass)
-    ellipsoid(jar,'Frog body',(.62*s,.03,.62*c),(.105,.055,.115),patina)
-    round_prop(jar,'Frog mouth',(.62*s,.085,.62*c),.05,.05,.02,darkmouth)
+    ellipsoid(jar,'Frog body',(.62*s,.035,.62*c),(.135,.07,.145),patina)
+    round_prop(jar,'Frog mouth',(.62*s,.10,.62*c),.075,.075,.02,darkmouth)
+    for es in (-1,1):
+        ellipsoid(jar,'Frog eye',((.62+.06)*s+es*.05*c,.095,(.62+.06)*c-es*.05*s),(.02,.02,.02),patina)
 
 # The falling ball lives in room space so the timeline can move it freely.
 BALL=ellipsoid(room,'Falling ball',BALL_START,(.048,.048,.048),brass)
 
-light(room,'Warm key','AREA',(-2.2,3.4,3.2),520,(1,.76,.54),size=2.2,aim=(0,1,-.3))
+light(room,'Warm key','AREA',(-2.2,3.4,3.2),700,(1,.76,.54),size=2.2,aim=(0,1,-.3))
 light(room,'Cool fill','AREA',(2.4,2.4,2.6),170,(.47,.64,1),size=1.6,aim=(0,1,-.5))
-light(room,'Front bounce','AREA',(0,2.6,3.6),85,(1,.82,.67),size=3.2,aim=(0,1,-.4),shadow=False)
+light(room,'Front bounce','AREA',(0,2.6,3.6),115,(1,.82,.67),size=3.2,aim=(0,1,-.4),shadow=False)
 
 MOVING_OBJECTS=[BALL]

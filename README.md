@@ -6,7 +6,10 @@
 
 ## 第一条测试片：projects/didongyi（地动仪）
 
-原创中文脚本，照 Ricks Clips 的格式讲张衡地动仪的故事，约 52 秒。
+原创中文脚本，照 Ricks Clips 的格式讲张衡地动仪的故事。
+v2（约 36 秒）：配音提速并剪掉气口，配齐音效（球落叮当、两段笑声、
+马蹄、低音收尾）和一条拨弦音乐垫；镜头从 6 个加到 13 个，落球改成
+蛤蟆嘴特写；场景加了龙头造型、匾额纹样、卷轴水墨和陈设。
 脚本、配音、逐词对齐、场景、角色、镜头时间线都已备好，只差本地渲染。
 
 ### 你需要做的
@@ -24,10 +27,11 @@
    把本仓库的 `projects/didongyi` 整个文件夹复制进套件的 `projects/` 里，
    再把本仓库的 `patches/stage.py` 覆盖到套件的 `blender/cinematic/stage.py`
    （修 Blender 4.1 下角色卡片透明失效、人物贴黑方块的 bug，必须覆盖）。
-3. 放配音文件：下载配音 mp3，放进 `projects/didongyi/Raw/`，
-   文件名保持 `elevenlabs-narration.mp3`：
-   https://muse.ai/files/1369443919593739/1044310945387009/fmhdu62t4n62oa8ruznolxq7/elevenlabs-narration.mp3
-   （链接 2026-12-03 22:49 到期，过期找 Orion 重发。）
+3. 放音频文件：下载音频包 zip 并解压到 `projects/didongyi/`，
+   解压后应有 `Raw/elevenlabs-narration.mp3` 和 `sfx/` 文件夹：
+   https://muse.ai/files/1369443919593739/1149152814182292/0qco1gp7qljmkwncny6foygv/didongyi-audio-v2.zip
+   （链接 2026-12-03 23:31 到期，过期找 Orion 重发。v1 的旧配音文件
+   会被覆盖；套件文件夹里的旧 Raw 渲染缓存建议删掉再渲。）
 4. 在套件根目录依次运行：
    ```
    cd projects/didongyi && python prepare_audio.py && cd ../..
@@ -46,3 +50,8 @@
   内嵌是绕过办法，不要删。
 - 每个镜头的相机关键帧必须铺满该镜头时长（首帧 0、末帧等于下一镜头起点），
   改镜头时注意保持。
+
+## 素材署名
+
+笑声素材：lonemonk “approx-800 laughter”（Wikimedia Commons，CC BY 3.0）。
+其余音效与音乐为本项目合成生成。
